@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .calendario-container {
+            background: #1a1a1a;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+            border: 3px solid #ff0000;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .header h1 {
+            color: #ff0000;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        
+        .navegacion {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            background: #ff0000;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            background: #cc0000;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.4);
+        }
+        
+        .dias-semana {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #ff0000;
+        }
+        
+        .dia-semana {
+            text-align: center;
+            font-weight: bold;
+            color: #ff0000;
+            padding: 10px;
+            font-size: 16px;
+        }
+        
+        .dias-mes {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+        }
+        
+        .dia {
+            aspect-ratio: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 500;
+            transition: all 0.3s;
+            cursor: pointer;
+            background: #2a2a2a;
+            color: #ffffff;
+            border: 2px solid transparent;
+        }
+        
+        .dia:not(.vacio):hover {
+            background: #3a3a3a;
+            transform: scale(1.1);
+            border-color: #ff0000;
+        }
+        
+        .dia.vacio {
+            background: transparent;
+            cursor: default;
+        }
+        
+        .dia.hoy {
+            background: #ff0000;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.5);
+            border-color: #ffffff;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #ff0000;
+            font-size: 16px;
+            font-weight: bold;
+            padding-top: 20px;
+            border-top: 2px solid #ff0000;
+        }
+        
+        @media (max-width: 600px) {
+            .calendario-container {
+                padding: 25px;
+            }
+            
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .btn {
+                padding: 10px 15px;
+                font-size: 12px;
+            }
+            
+            .dia {
+                font-size: 16px;
+            }
+            
+            .dia-semana {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="calendario-container">
+        <div class="header">
+            <h1 th:text="${nombreMes} + ' ' + ${anioActual}">Mes Año</h1>
+            <div class="navegacion">
+                <a th:href="@{/calendario(mes=${mesAnteriorNum}, anio=${anioAnterior})}" class="btn">← Anterior</a>
+                <a th:href="@{/calendario}" class="btn">Hoy</a>
+                <a th:href="@{/calendario(mes=${mesSiguienteNum}, anio=${anioSiguiente})}" class="btn">Siguiente →</a>
+            </div>
+        </div>
+        
+        <div class="dias-semana">
+            <div class="dia-semana">Lun</div>
+            <div class="dia-semana">Mar</div>
+            <div class="dia-semana">Mié</div>
+            <div class="dia-semana">Jue</div>
+            <div class="dia-semana">Vie</div>
+            <div class="dia-semana">Sáb</div>
+            <div class="dia-semana">Dom</div>
+        </div>
+        
+        <div class="dias-mes">
+            <th:block th:each="semana : ${semanas}">
+                <div th:each="dia : ${semana}" 
+                     th:class="${dia == 0} ? 'dia vacio' : 
+                               (${dia == diaHoy && mesActual == mesHoy && anioActual == anioHoy} ? 'dia hoy' : 'dia')"
+                     th:text="${dia != 0} ? ${dia} : ''">
+                </div>
+            </th:block>
+        </div>
+        
+        <div class="footer">
+            <p>📅 Calendario 2025 - Spring Boot</p>
+        </div>
+    </div>
+</body>
+</html>
